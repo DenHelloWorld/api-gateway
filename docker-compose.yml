@@ -1,0 +1,27 @@
+services:
+  app:
+    container_name: api-gateway
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GH_TOKEN: ${GH_TOKEN}
+    restart: always
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      GATEWAY_PORT: ${GATEWAY_PORT:-3000}
+      USER_SERVICE_URL: user-service:50051
+      LIBRARY_SERVICE_URL: library-service:50052
+    ports:
+      - "${GATEWAY_PORT:-3000}:${GATEWAY_PORT:-3000}"
+    networks:
+      - library-service_backend
+      - user-service_backend
+
+networks:
+  library-service_backend:
+    external: true
+  user-service_backend:
+    external: true
