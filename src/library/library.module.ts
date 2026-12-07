@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { ClientsModule, Transport } from '@nestjs/microservices';
+import { ClientOptions, ClientsModule, Transport } from '@nestjs/microservices';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { join } from 'path';
 import { LibraryController } from './library.controller';
@@ -12,7 +12,7 @@ import { LibraryService, LIBRARY_SERVICE_NAME } from './library.service';
         name: LIBRARY_SERVICE_NAME,
         imports: [ConfigModule],
         inject: [ConfigService],
-        useFactory: (configService: ConfigService) => ({
+        useFactory: (configService: ConfigService): ClientOptions => ({
           transport: Transport.GRPC,
           options: {
             package: 'library.v1',

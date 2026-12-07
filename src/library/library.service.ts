@@ -7,6 +7,7 @@ import { LibraryServiceGrpcClient } from './library-grpc-client.interface';
 import { fromTimestamp } from '../common/timestamp.util';
 import { Book } from '../generated/proto/library/book';
 import { BorrowRecord } from '../generated/proto/library/borrow_record';
+import { BookModel, BorrowRecordModel } from './library-response.model';
 
 export const LIBRARY_SERVICE_NAME = 'LibraryService';
 
@@ -17,41 +18,47 @@ export class LibraryService implements OnModuleInit {
   @Inject(LIBRARY_SERVICE_NAME)
   private readonly client: ClientGrpc;
 
-  onModuleInit() {
+  public onModuleInit(): void {
     this.libraryServiceClient =
       this.client.getService<LibraryServiceGrpcClient>(LIBRARY_SERVICE_NAME);
   }
 
-  async createBook(dto: CreateBookDto) {
+  public async createBook(dto: CreateBookDto): Promise<BookModel | undefined> {
     const response = await firstValueFrom(this.libraryServiceClient.createBook(dto));
-    return this.toBookJson(response.data);
+    return this.toBookModel(response.data);
   }
 
-  async getBook(id: string) {
+  public async getBook(id: string): Promise<BookModel | undefined> {
     const response = await firstValueFrom(this.libraryServiceClient.getBook({ id }));
-    return this.toBookJson(response.data);
+    return this.toBookModel(response.data);
   }
 
-  async listBooks() {
+  public async listBooks(): Promise<(BookModel | undefined)[]> {
     const response = await firstValueFrom(this.libraryServiceClient.listBooks({}));
-    return response.data.map((book) => this.toBookJson(book));
+    return response.data.map((book) => this.toBookModel(book));
   }
 
-  async borrowBook(bookId: string, dto: BorrowBookDto) {
+  public async borrowBook(
+    bookId: string,
+    dto: BorrowBookDto,
+  ): Promise<BorrowRecordModel | undefined> {
     const response = await firstValueFrom(
       this.libraryServiceClient.borrowBook({ bookId, customerId: dto.customerId }),
     );
-    return this.toBorrowRecordJson(response.data);
+    return this.toBorrowRecordModel(response.data);
   }
 
-  async returnBook(bookId: string, dto: BorrowBookDto) {
+  public async returnBook(
+    bookId: string,
+    dto: BorrowBookDto,
+  ): Promise<BorrowRecordModel | undefined> {
     const response = await firstValueFrom(
       this.libraryServiceClient.returnBook({ bookId, customerId: dto.customerId }),
     );
-    return this.toBorrowRecordJson(response.data);
+    return this.toBorrowRecordModel(response.data);
   }
 
-  private toBookJson(book: Book | undefined) {
+  private toBookModel(book: Book | undefined): BookModel | undefined {
     return (
       book && {
         ...book,
@@ -61,7 +68,7 @@ export class LibraryService implements OnModuleInit {
     );
   }
 
-  private toBorrowRecordJson(record: BorrowRecord | undefined) {
+  private toBorrowRecordModel(record: BorrowRecord | undefined): BorrowRecordModel | undefined {
     return (
       record && {
         ...record,

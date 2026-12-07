@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { ClientsModule, Transport } from '@nestjs/microservices';
+import { ClientOptions, ClientsModule, Transport } from '@nestjs/microservices';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { join } from 'path';
 import { UsersController } from './users.controller';
@@ -12,7 +12,7 @@ import { UsersService, USER_SERVICE_NAME } from './users.service';
         name: USER_SERVICE_NAME,
         imports: [ConfigModule],
         inject: [ConfigService],
-        useFactory: (configService: ConfigService) => ({
+        useFactory: (configService: ConfigService): ClientOptions => ({
           transport: Transport.GRPC,
           options: {
             package: 'user',

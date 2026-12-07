@@ -9,6 +9,7 @@
     "build": "nest build",
     "prebuild": "npm run proto:gen",
     "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
     "proto:gen": "bash scripts/generate-proto.sh",
     "start": "nest start",
     "start:dev": "nest start --watch",
@@ -16,6 +17,7 @@
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
     "lint": "oxlint --type-aware src/",
+    "lint:all": "npm run lint && npm run format:check",
     "app:up": "docker compose up --build -d",
     "app:down": "docker compose down"
   },
@@ -40,6 +42,7 @@
     "@types/node": "^24.0.0",
     "dotenv": "^18.0.10",
     "oxlint": "^1.58.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "prettier": "^3.4.2",
     "source-map-support": "^0.5.21",
     "ts-loader": "^9.5.2",

@@ -1,5 +1,6 @@
 import { Body, Controller, Get, HttpStatus, Param, Post, UseFilters } from '@nestjs/common';
 import { LibraryService } from './library.service';
+import { BookModel, BorrowRecordModel } from './library-response.model';
 import { CreateBookDto } from './dto/create-book.dto';
 import { BorrowBookDto } from './dto/borrow-book.dto';
 import { GrpcToHttpFilter } from '../common/grpc-to-http.filter';
@@ -14,14 +15,14 @@ export class LibraryController {
   @Post()
   @ApiOperation({ summary: 'Create a new book' })
   @ApiResponse({ status: HttpStatus.CREATED, description: 'Book created' })
-  createBook(@Body() dto: CreateBookDto) {
+  public createBook(@Body() dto: CreateBookDto): Promise<BookModel | undefined> {
     return this.libraryService.createBook(dto);
   }
 
   @Get()
   @ApiOperation({ summary: 'List all books' })
   @ApiResponse({ status: HttpStatus.OK, description: 'List of books' })
-  listBooks() {
+  public listBooks(): Promise<(BookModel | undefined)[]> {
     return this.libraryService.listBooks();
   }
 
@@ -29,7 +30,7 @@ export class LibraryController {
   @ApiOperation({ summary: 'Get a book by id' })
   @ApiParam({ name: 'id', description: 'Book id' })
   @ApiResponse({ status: HttpStatus.OK, description: 'Book found' })
-  getBook(@Param('id') id: string) {
+  public getBook(@Param('id') id: string): Promise<BookModel | undefined> {
     return this.libraryService.getBook(id);
   }
 
@@ -37,7 +38,10 @@ export class LibraryController {
   @ApiOperation({ summary: 'Borrow a book' })
   @ApiParam({ name: 'id', description: 'Book id' })
   @ApiResponse({ status: HttpStatus.CREATED, description: 'Book borrowed' })
-  borrowBook(@Param('id') id: string, @Body() dto: BorrowBookDto) {
+  public borrowBook(
+    @Param('id') id: string,
+    @Body() dto: BorrowBookDto,
+  ): Promise<BorrowRecordModel | undefined> {
     return this.libraryService.borrowBook(id, dto);
   }
 
@@ -45,7 +49,10 @@ export class LibraryController {
   @ApiOperation({ summary: 'Return a borrowed book' })
   @ApiParam({ name: 'id', description: 'Book id' })
   @ApiResponse({ status: HttpStatus.CREATED, description: 'Book returned' })
-  returnBook(@Param('id') id: string, @Body() dto: BorrowBookDto) {
+  public returnBook(
+    @Param('id') id: string,
+    @Body() dto: BorrowBookDto,
+  ): Promise<BorrowRecordModel | undefined> {
     return this.libraryService.returnBook(id, dto);
   }
 }

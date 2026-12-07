@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { RegisterUserDto } from './dto/register-user.dto';
 import { UserServiceGrpcClient } from './users-grpc-client.interface';
 import { fromTimestamp } from '../common/timestamp.util';
+import { RegisterCustomerResult } from './users-response.model';
 
 export const USER_SERVICE_NAME = 'UserService';
 
@@ -14,11 +15,11 @@ export class UsersService implements OnModuleInit {
   @Inject(USER_SERVICE_NAME)
   private readonly client: ClientGrpc;
 
-  onModuleInit() {
+  public onModuleInit(): void {
     this.userServiceClient = this.client.getService<UserServiceGrpcClient>(USER_SERVICE_NAME);
   }
 
-  async registerCustomer(dto: RegisterUserDto) {
+  public async registerCustomer(dto: RegisterUserDto): Promise<RegisterCustomerResult> {
     const response = await firstValueFrom(this.userServiceClient.registerCustomer(dto));
     const customer = response.customer;
 

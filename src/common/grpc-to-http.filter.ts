@@ -1,10 +1,4 @@
-import {
-  ArgumentsHost,
-  Catch,
-  ExceptionFilter,
-  HttpException,
-  HttpStatus,
-} from '@nestjs/common';
+import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus } from '@nestjs/common';
 import { Response } from 'express';
 import { status as GrpcStatus } from '@grpc/grpc-js';
 
@@ -23,9 +17,13 @@ interface GrpcErrorLike {
   details?: unknown;
 }
 
+function isGrpcErrorLike(value: unknown): value is GrpcErrorLike {
+  return typeof value === 'object' && value !== null;
+}
+
 @Catch()
 export class GrpcToHttpFilter implements ExceptionFilter {
-  catch(exception: unknown, host: ArgumentsHost): void {
+  public catch(exception: unknown, host: ArgumentsHost): void {
     const response = host.switchToHttp().getResponse<Response>();
 
     if (exception instanceof HttpException) {
@@ -33,10 +31,9 @@ export class GrpcToHttpFilter implements ExceptionFilter {
       return;
     }
 
-    const candidate = exception as GrpcErrorLike;
-    if (typeof candidate.code === 'number') {
-      const httpStatus = GRPC_TO_HTTP_STATUS[candidate.code] ?? HttpStatus.INTERNAL_SERVER_ERROR;
-      const message = candidate.details ?? candidate.message ?? 'Unknown error';
+    if (isGrpcErrorLike(exception) && typeof exception.code === 'number') {
+      const httpStatus = GRPC_TO_HTTP_STATUS[exception.code] ?? HttpStatus.INTERNAL_SERVER_ERROR;
+      const message = exception.details ?? exception.message ?? 'Unknown error';
       response.status(httpStatus).json({ statusCode: httpStatus, message });
       return;
     }
