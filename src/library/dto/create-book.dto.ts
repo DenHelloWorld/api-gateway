@@ -1,5 +1,5 @@
 import { IsInt, IsNotEmpty, IsString, Min } from 'class-validator';
-import { CreateBookRequest } from '@DenHelloWorld/service-protos/dist/proto/library/library';
+import { CreateBookRequest } from '../../generated/proto/library/library';
 import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 
 @ApiSchema({ name: 'CreateBook' })

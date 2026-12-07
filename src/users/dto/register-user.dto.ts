@@ -1,5 +1,5 @@
 import { IsEmail, IsIn, IsNotEmpty, IsString, MinLength } from 'class-validator';
-import { RegisterUserRequest } from '@DenHelloWorld/service-protos/dist/proto/users/user';
+import { RegisterUserRequest } from '../../generated/proto/users/user';
 import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { UserRole } from '../enums/user-role.enum';
 

@@ -10,7 +10,7 @@ import {
   BorrowBookResponse,
   ReturnBookRequest,
   ReturnBookResponse,
-} from '@DenHelloWorld/service-protos/dist/proto/library/library';
+} from '../generated/proto/library/library';
 
 export interface LibraryServiceGrpcClient {
   createBook(request: CreateBookRequest): Observable<CreateBookResponse>;

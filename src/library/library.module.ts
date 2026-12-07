@@ -17,14 +17,9 @@ import { LibraryService, LIBRARY_SERVICE_NAME } from './library.service';
           options: {
             package: 'library.v1',
             url: configService.get<string>('LIBRARY_SERVICE_URL', 'localhost:50052'),
-            protoPath: join(
-              process.cwd(),
-              'node_modules/@DenHelloWorld/service-protos/dist/src/proto/library/library.proto',
-            ),
+            protoPath: join(process.cwd(), 'dist/proto/library/library.proto'),
             loader: {
-              includeDirs: [
-                join(process.cwd(), 'node_modules/@DenHelloWorld/service-protos/dist/src'),
-              ],
+              includeDirs: [join(process.cwd(), 'dist')],
             },
           },
         }),

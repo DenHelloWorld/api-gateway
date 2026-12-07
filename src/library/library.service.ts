@@ -5,8 +5,8 @@ import { CreateBookDto } from './dto/create-book.dto';
 import { BorrowBookDto } from './dto/borrow-book.dto';
 import { LibraryServiceGrpcClient } from './library-grpc-client.interface';
 import { fromTimestamp } from '../common/timestamp.util';
-import { Book } from '@DenHelloWorld/service-protos/dist/proto/library/book';
-import { BorrowRecord } from '@DenHelloWorld/service-protos/dist/proto/library/borrow_record';
+import { Book } from '../generated/proto/library/book';
+import { BorrowRecord } from '../generated/proto/library/borrow_record';
 
 export const LIBRARY_SERVICE_NAME = 'LibraryService';
 
