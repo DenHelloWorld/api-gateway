@@ -1,7 +1,8 @@
 import { IsInt, IsNotEmpty, IsString, Min } from 'class-validator';
 import { CreateBookRequest } from '@DenHelloWorld/service-protos/dist/proto/library/library';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 
+@ApiSchema({ name: 'CreateBook' })
 export class CreateBookDto implements CreateBookRequest {
   @ApiProperty()
   @IsString()
